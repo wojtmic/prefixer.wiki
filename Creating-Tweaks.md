@@ -29,7 +29,7 @@ Tweaks consist of separate, small **tasks** to keep them simple and modular. A g
       "description": "Add winhttp override",
       "type": "regedit",
       "path": "HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides",
-      "contents": {
+      "values": {
         "winhttp": "native,builtin"
       }
     }
@@ -62,8 +62,8 @@ As seen with the tweak above, there are numerous task types, listed below with t
 - `method`: format of the file to extract (currently only `zip` is supported)
 ### File Operation (`fileop`)
 - `path`: path to the original file
-- `newPath`: path to the new file, not always required
-- `op`: type of the operation to perform, supports: `copy`, `rename`, `delete` and `create`
+- `new_path`: path to the new file, not always required
 - `contents`: only required for `create` op, contents of the created file
+-# copy/delete/create/rename
 ### Run Tweak (`tweak`)
 - `name`: name of the tweak to run
