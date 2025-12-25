@@ -28,7 +28,8 @@ Tweaks consist of separate, small **tasks** to keep them simple and modular. A g
         {
             description: "Add winhttp override",
             type: "regedit",
-            path: "HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides",
+            path: "Software\\Wine\\DllOverrides",
+            filename: 'user.reg',
             values: {
                 winhttp: "native,builtin",
             },
@@ -57,8 +58,9 @@ As seen with the tweak above, there are numerous task types, listed below with t
 - `filename`: filename of the exe file to run
 
 ### Registry Edition (`regedit`)
-- `path`: path to the [Windows registry](https://en.wikipedia.org/wiki/Windows_Registry) key (for example, `HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides` - mind the double backslash!)
+- `path`: path to the [Windows registry](https://en.wikipedia.org/wiki/Windows_Registry) key (for example, `Software\\Wine\\DllOverrides` - mind the double backslash!)
 - `values`: dictionary of Registry values to be applied
+- `filename`: **NEW!** file of the registry hive to edit, use `user.reg` if unsure 
 
 ### Extraction (`extract`)
 - `filename`: name of the file to be extracted
